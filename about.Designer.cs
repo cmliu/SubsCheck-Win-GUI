@@ -118,7 +118,7 @@
             this.linkLabel1.Size = new System.Drawing.Size(257, 12);
             this.linkLabel1.TabIndex = 6;
             this.linkLabel1.TabStop = true;
-            this.linkLabel1.Text = "https://github.com/cmliu/SubsCheck-Win-GUI";
+            this.linkLabel1.Text = "https://github.com/sinspired/SubsCheck-Win-GUI";
             this.linkLabel1.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.linkLabel1_LinkClicked);
             // 
             // label6
@@ -374,7 +374,7 @@
             this.ShowIcon = false;
             this.ShowInTaskbar = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.Text = "关于 SubsCheck Win GUI";
+            this.Text = "关于 ";
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
             this.groupBox2.ResumeLayout(false);

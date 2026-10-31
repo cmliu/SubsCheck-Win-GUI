@@ -121,17 +121,67 @@
     <value># 节点前缀，依赖rename-node为true才生效
 node-prefix: ""
 
+# 配置通知渠道，将自动发送检测结果通知，新版本通知
+# 复制 https://vercel.com/new/clone?repository-url=https://github.com/sinspired/apprise_vercel 到浏览器
+# 按提示部署，建议为 Vercel 项目设置自定义域名（国内访问 Vercel 可能受限）。
 # 填写搭建的apprise API server 地址
-# https://notify.xxxx.us.kg/notify
-apprise-api-server: ""
-# 填写通知目标
+# 示例：https://notify.xxxx.us.kg/notify
+# 内置apprise服务，不想搭建仅需填写 recipient-url 即可
+apprise-api-server: "https://apprised.netlib.re/notify"
+# 通知渠道
 # 支持100+ 个通知渠道，详细格式请参照 https://github.com/caronc/apprise
-recipient-url: 
-  # telegram格式：tgram://&lt;bot_token&gt;/&lt;chat_id&gt;
+# 格式参考：
+# telegram格式：tgram://{bot_token}/{chat_id}
+# 钉钉格式：dingtalk://{Secret}@{ApiKey}
+# QQ邮箱：mailto://{QQ号}:{邮箱授权码}@qq.com
+# 邮箱授权码：设置-账号-POP3/IMAP/SMTP/Exchange/CardDAV/CalDAV服务-开通-继续获取授权码
+recipient-url:
   # - tgram://xxxxxx/-1002149239223
-  # 钉钉格式：dingtalk://&lt;secret&gt;@&lt;dd_token&gt;/&lt;chat_id&gt;
-  # - dingtalk://xxxxxx@xxxxxxx/123123
+  # - dingtalk://xxxxxx@xxxxxxx
+  # - mailto://xxxxx:xxxxxx@qq.com
+
 # 自定义通知标题
-notify-title: "🔔 节点状态更新"</value>
+notify-title: "🔔 节点状态更新"
+
+# 符合条件节点数量的占比，低于此值会将订阅链接打印出来，用于排查质量差的订阅
+success-rate: 0
+
+# 是否开启新版本更新
+# 支持启动时检查更新及定时更新任务,无缝升级新版本
+# 支持apprise API通知渠道
+# true: 自动更新; false: 不更新
+update: false
+# 定时检查更新
+# "0 0,9,21 * * *" 默认每天0点,9点,21点检查更新
+cron-check-update: "0 0,9,21 * * *"
+# 使用预发布版本
+prerelease: false
+  
+# 只测试指定协议的节点
+node-type:
+  # - ss
+  # - vmess
+  # - vless
+
+# singbox规则配置
+# json文件为分流规则
+# js脚本用来根据规则对节点进行处理
+# singbox每个版本规则不兼容，须根据客户端版本选择合适的规则
+# singbox latest 版本配置
+singbox-latest:
+  version: 1.12
+  json:
+    - https://raw.githubusercontent.com/sinspired/sub-store-template/main/1.12.x/sing-box.json
+  js:
+    - https://raw.githubusercontent.com/sinspired/sub-store-template/main/1.12.x/sing-box.js
+
+# singbox 1.11 版本配置（iOS 兼容）
+singbox-old:
+  version: 1.11
+  json:
+    - https://raw.githubusercontent.com/sinspired/sub-store-template/main/1.11.x/sing-box.json
+  js:
+    - https://raw.githubusercontent.com/sinspired/sub-store-template/main/1.11.x/sing-box.js
+</value>
   </data>
 </root>
